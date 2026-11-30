@@ -1,0 +1,12 @@
+{
+  "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+  "name": "Onsite Audit Squad",
+  "leader_id": "cdf49721-92b0-4f50-a453-7e958d25974d",
+  "squad_id": "f9a6d7f9-d833-4ba8-a0ba-ba15bac4663a",
+  "agent_member_ids": [
+    "4245388e-4132-4047-aa06-102bbda1be83",
+    "788e4467-83cb-4b3f-a67d-932bfff140f4",
+    "cdf49721-92b0-4f50-a453-7e958d25974d",
+    "e0470e08-1d8e-49ad-b973-c693bc04d9f6"
+  ]
+}

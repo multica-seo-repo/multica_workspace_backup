@@ -253,6 +253,30 @@
       "squad_id": "107e8ba4-cd2b-44ae-833e-57b6e02af4af",
       "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/squads/107e8ba4-cd2b-44ae-833e-57b6e02af4af/squad.json",
       "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "squad",
+      "agent_id": null,
+      "squad_id": "f9a6d7f9-d833-4ba8-a0ba-ba15bac4663a",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/squads/f9a6d7f9-d833-4ba8-a0ba-ba15bac4663a/squad.json",
+      "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "squad",
+      "agent_id": null,
+      "squad_id": "4e76d250-1708-4a7c-becf-98eac3832923",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/squads/4e76d250-1708-4a7c-becf-98eac3832923/squad.json",
+      "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "squad",
+      "agent_id": null,
+      "squad_id": "f83f9bcd-4de9-4405-b7fc-769b21c5a74d",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/squads/f83f9bcd-4de9-4405-b7fc-769b21c5a74d/squad.json",
+      "sync_enabled": true
     }
   ]
 }
