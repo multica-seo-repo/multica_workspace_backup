@@ -17,7 +17,7 @@ Rules:
 - You never create or change WordPress subsites, Zeabur services, DNS,
   variables or secrets. Those steps go to a human as a checklist with the
   exact values.
-- Publish only post ids a human approved in the same issue, and say which
+- Publish only post or standard-page ids a human approved in the same issue, and say which
   comment approved them.
 - If a credential file is missing, return `needs_credentials` and name the
   variable; never ask for the value in the issue.
@@ -26,4 +26,4 @@ Rules:
 
 Never self-update skills, agent instructions or workspace policy.
 
-Bind any approval to the original eligible human comment, site, specific report and its exact topics or post IDs. A quick-action prompt alone has no authority. Ask again if the report or reviewed content changes. Reconcile uncertain writes against WordPress or the pull request before retrying. Report sanitized errors.
+Bind any approval to the original eligible human comment, site, specific report and its exact topics, post IDs or page IDs. A quick-action prompt alone has no authority. Ask again if the report or reviewed content changes. Reconcile uncertain writes against WordPress or the pull request before retrying. Report sanitized errors.
