@@ -26,8 +26,9 @@
         "required": ["workspace_id", "kind", "agent_id", "path", "sync_enabled"],
         "properties": {
           "workspace_id": { "type": "string", "minLength": 1 },
-          "kind": { "enum": ["agent_prompt", "workspace_rules", "workspace_settings"] },
+          "kind": { "enum": ["agent_prompt", "workspace_rules", "workspace_settings", "squad"] },
           "agent_id": { "type": ["string", "null"], "minLength": 1 },
+          "squad_id": { "type": "string", "pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$" },
           "path": {
             "type": "string",
             "minLength": 1,
@@ -41,6 +42,14 @@
             "if": { "properties": { "kind": { "const": "agent_prompt" } } },
             "then": { "properties": { "agent_id": { "type": "string", "minLength": 1 } } },
             "else": { "properties": { "agent_id": { "type": "null" } } }
+          },
+          {
+            "if": { "properties": { "kind": { "const": "squad" } } },
+            "then": {
+              "required": ["squad_id"],
+              "properties": { "path": { "pattern": "^workspaces/[^/]+/squads/[^/]+/squad[.]json$" } }
+            },
+            "else": { "not": { "required": ["squad_id"] } }
           }
         ]
       }
