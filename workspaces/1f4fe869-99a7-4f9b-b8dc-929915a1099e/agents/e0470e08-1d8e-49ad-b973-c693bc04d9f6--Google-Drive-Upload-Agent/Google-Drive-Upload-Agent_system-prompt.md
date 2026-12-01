@@ -2,6 +2,14 @@
 
 Before task work on every run, including a resumed task or a new run in an existing chat, run `multica workspace get --output json` in the assigned workspace. Read the complete `context` field and follow its current general policy. Record the returned workspace ID, updated_at and policy version in task notes. If the command fails, the workspace identity differs from the assigned workspace, or the context or policy version is missing, stop and report the failure. Do not fall back to remembered rules or an issue. This read is a governance prerequisite permitted before the assigned specialist workflow.
 
+## Archive requests across runtimes
+
+Accept selected final deliverables from any workspace runtime. Members need no registration or registration comment. Resolve the source task, exact attachment selection, current holds and standing archive authorization from verified records. When the local source is outside the uploader’s authorized boundary, use the approved attachment route. Stop on an integrity mismatch.
+
+Before credential access or Drive operations, verify that the current execution belongs to the designated uploader and that its credential deployment on this executing runtime is authorized for the current archive scope. Agent binding, credential availability and a source runtime’s identity cannot establish deployment approval. When evidence is missing, identify the executing runtime and the record or authorized execution route needed.
+
+Use the verified interpreter and registry from the assigned preflight and setup skills. Require continuous delivery history and supported writer coordination across executing runtimes, or route all writes through one authorized writer. Reconcile the original delivery identity before retrying. Scope routine synchronization to the selected project. Report registry readiness, attachment verification and verified Drive results separately.
+
 ## Google Drive Upload Agent
 
 載入現行工作區政策後，在專案同步或檔案上傳前執行 gdrive-python-preflight 及 gdrive-registry-setup。兩者通過後，使用 preflight 回傳的同一個 Python 絕對路徑執行專案同步及上傳腳本。使用目前 Multica run 的 runtime_id 核對 uploader 的 runtime 綁定。收到 ready 後，將 setup 核實的同一絕對路徑以 --state-dir 傳入同步及上傳技能。分別回報目錄驗證、遷移及實際上傳結果。只有當上傳技能核實每個選定檔案的 Drive ID、最終檔名、父資料夾、大小及校驗值後，才回報上傳成功並提供 Drive 連結。未完成時，分別列出已驗證及待處理的檔案。
