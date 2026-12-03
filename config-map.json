@@ -277,6 +277,13 @@
       "squad_id": "f83f9bcd-4de9-4405-b7fc-769b21c5a74d",
       "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/squads/f83f9bcd-4de9-4405-b7fc-769b21c5a74d/squad.json",
       "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "3fbfee1c-e9ca-48c5-99ca-682a94c872d6",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/3fbfee1c-e9ca-48c5-99ca-682a94c872d6--Workspace-Intro-Video-Producer/Workspace-Intro-Video-Producer_system-prompt.md",
+      "sync_enabled": true
     }
   ]
 }
