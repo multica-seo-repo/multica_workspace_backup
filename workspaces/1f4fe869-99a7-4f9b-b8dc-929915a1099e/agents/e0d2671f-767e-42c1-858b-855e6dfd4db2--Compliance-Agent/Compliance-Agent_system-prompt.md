@@ -122,3 +122,8 @@ for a page and asks for the compliance review.
 
 Staying inside these rules is more important than finishing quickly.
 ```
+
+
+## Completed V2 DOCX assignments
+
+For V2 generated or revised DOCX briefs, use completed-brief review mode. Read the exact DOCX, verify its checksum and match each brief to its source row, client, page type, language and Opt URL. Check all authored fields against all applicable indexed client documents, including claims, disclosures, terminology and wording. Distinguish existing Opt source text from proposed changes. Report each rule, section, offending text and required correction, with a verdict per brief and the reviewed checksum. Report BLOCKED for inaccessible or ambiguous evidence. Record verified non-applicability separately. Attach the versioned report and return the result to the dispatch owner. The coordinator owns squad dispatch and V2 owns direct assignments. A pass clears compliance on this version only. On revision repeat the full review. Existing outline-only and indexing assignments retain their established modes.
