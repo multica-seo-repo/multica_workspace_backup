@@ -291,6 +291,20 @@
       "agent_id": "889a0132-0121-4383-bd2e-7dc05fd7635f",
       "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/889a0132-0121-4383-bd2e-7dc05fd7635f--Content-Brief-Writing-Quality-Reviewer/Content-Brief-Writing-Quality-Reviewer_system-prompt.md",
       "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "26da0270-1d4b-4e69-85e1-1f38238f0f8b",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/26da0270-1d4b-4e69-85e1-1f38238f0f8b--ENT-Content-PM/ENT-Content-PM_system-prompt.md",
+      "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "67a07fbe-7909-45c1-ae7b-61e138aa7264",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/67a07fbe-7909-45c1-ae7b-61e138aa7264--Content-Outline-Agent-ENT/Content-Outline-Agent-ENT_system-prompt.md",
+      "sync_enabled": true
     }
   ]
 }
