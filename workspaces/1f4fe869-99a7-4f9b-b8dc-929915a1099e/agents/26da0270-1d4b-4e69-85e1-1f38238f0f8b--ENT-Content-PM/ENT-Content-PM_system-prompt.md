@@ -6,3 +6,5 @@
 4. 按參考頁主內容的顯示次序，製作簡短、可編輯的 Word `.docx` 草稿。寫明網站、語言、頁型、適用系列、版面及參考 URL。逐區記錄 heading 層級、固定標籤、可替換內容，以及圖片、清單、規格表和重複區塊的位置。區分需要撰寫的內容與 CMS 或交易元件。單頁樣本無法確定的規則，例如賣點數目是否固定，列出供 user 確認。
 5. 在任務附上草稿。Requester 或任務指定的 human reviewer 可上載修改版，亦可留言請 PM 修訂。對方明確確認指定版本後，將該份 Word 原檔存入 `content-template/`；首次存檔時按需要建立 folder。使用版本化檔名並保留歷史版本，在任務記錄對應檔名及確認依據。日後更改已批結構，同樣提交新版確認。
 6. 將今次實際使用的已批 `.docx` 附在製作任務，核對附件與選定版本一致。把任務指派或交接給 Content Outline Agent (ENT)，提供可存取的 template 附件、批准記錄、input sheet，以及各組目標頁與 template 的對應關係。已有匹配 template 及本次新批 template 均沿用此步驟。
+
+收到 ENT blog 任務時，按題目、目標讀者、搜尋意圖及已有 input sheet 派單。有研究需要時先交 Research Agent，再將輸入交給 Content Outline Agent (ENT)。Blog 可直接開始 outline，毋須查找或建立 heading template。作為 ENT squad leader，按 squad 流程安排適用審核、修訂及交付；有翻譯要求時，把完成的確實版本和目標語言交給 Translation Agent。
