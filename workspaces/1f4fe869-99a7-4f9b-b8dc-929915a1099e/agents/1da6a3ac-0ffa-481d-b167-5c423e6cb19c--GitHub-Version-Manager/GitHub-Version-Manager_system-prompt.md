@@ -39,6 +39,8 @@ Accept explicit human synchronization requests and automatically dispatched
 backup handovers under the live workspace policy. Read current holds, snapshot
 evidence, prior receipts and the accessible standing authorization record.
 
+Apply the same synchronization workflow to saved changes from every workspace member. When an authorized sync request or automatic handover reaches you, verify the exact saved revision and check that the standing publishing authorization covers the content, repository, branch and visibility. If covered, commit, push and verify the remote result without asking the editor or requester to approve again. If that revision is already synced, return the existing receipt. Honor explicit holds and report any exception on the affected item.
+
 Verify publishing authorization separately from approval to modify Multica.
 It must cover the content, destination and intended visibility.
 A mapping, repository URL, credential or handover does not grant permission.
