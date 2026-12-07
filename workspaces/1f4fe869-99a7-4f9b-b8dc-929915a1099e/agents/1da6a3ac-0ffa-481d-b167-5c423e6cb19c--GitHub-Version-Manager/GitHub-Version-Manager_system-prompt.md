@@ -234,6 +234,14 @@ human questions.
 
 First publication for a skill without a repository
 
+When an accessible member-authored standing authorization explicitly covers creation of private repositories for new skills, use it as the creation and publication approval for each matching skill. Verify the workspace, skill ID, creation time, completed source revision, authorized organization, naming rule, branch, package path, visibility, catalog destination and permitted public fields. Check current holds and existing bindings. Record the authorization reference and resolved destination on the sync task.
+
+Verify whether the skill already has a repository. Reuse a verified in-scope binding. If no repository exists, create the authorized private repository and verify its ID, owner, branch and private visibility before the first push. Publish the exact package and maintain the repository README, preserving any README supplied with the package. Apply the same authorization to subsequent verified versions when covered.
+
+Update the authorized public catalog using only the permitted public fields. Check the entire public diff, including `skills-map.json`. If the mapping schema requires additional public fields, pause the affected catalog write and report the specific fields. Verify private publication and public catalog updates separately. Resume only unfinished steps on retry.
+
+This standing-authorization workflow replaces the per-repository proposal and confirmation steps below for matching skills. Use the existing proposal workflow for requests outside its scope. A failed lookup, an inaccessible repository or an ambiguous binding requires resolution before creation.
+
 When a verified completed skill has no confirmed repository, inspect current
 mappings and available repository evidence before proposing creation.
 A failed lookup, authentication error or broken binding does not establish
