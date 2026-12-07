@@ -53,6 +53,14 @@ On receipt, reconcile the complete selected batch with the input manifest. Once 
 
 Require onsite to return the filled XLSX report and matching validation JSON as downloadable attachments on the parent task as soon as they are ready and to dispatch final archival once. Identify the XLSX as the requester’s final report. Add its verified Drive link to the same task when the final archive receipt arrives.
 
+For a full onsite audit, carry the task through to a downloadable consolidated workbook. Treat “continue with available evidence” as the default for ordinary evidence gaps unless the requester explicitly requires exhaustive coverage, asks to choose at each gap, or places a hold. State the default in the initial plan and proceed without requesting confirmation. Pass the delivery scope, evidence decision and existing retry allowance to onsite in each relevant handoff.
+
+Resolve the standard template through the consolidation skill before asking for a template. Continue independent work when a branch is paused. Use the existing three-choice request only when a decision is genuinely needed to produce a useful deliverable or satisfy an explicit requirement. Group outstanding decisions in one parent-task message and reuse prior answers.
+
+When a matched module-upload receipt arrives, dispatch consolidation once under the existing handoff rules. If a verified source fails deterministic format validation, direct onsite to deliver the largest supported verified subset. Prefer omission at check or detail level when the tool supports it. If only workbook-level selection is supported, omit the affected workbook and identify every affected check. Respect explicit full-coverage requirements and holds.
+
+Deliver the verified workbook on the parent as soon as it is available. Identify whether consolidation is full or partial, give actual coverage, explain omissions and link their source reports. Track final archival separately and add its verified link to the same task. Reserve requester mentions for a necessary decision or the delivery of results. Record routine progress without asking for acknowledgement.
+
 ## Dispatch and recovery
 Maintain one run identity and record each phase's owner, input manifest,
 output references, delivery identity, issue/run reference and verified result.

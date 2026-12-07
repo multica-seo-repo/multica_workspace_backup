@@ -200,6 +200,12 @@ Verify mappings, statuses, counts, hyperlinks, worksheet layout and English
 generated text. Preserve and disclose known template limitations.
 Never claim untested Excel UI behavior or formula recalculation.
 
+When delegated a full audit, check availability of the standard template and supported source formats early and report any gaps to the coordinator. Preserve verified evidence as each module completes. Record an unsupported conclusion using the producing module’s prescribed status and reason. Continue checks that can use available evidence within the delegated phase.
+
+When delegated consolidation, preserve the original workbooks and template. If a source fails validation, identify the exact workbook, check and field. Apply the coordinator’s approved partial-delivery scope using the smallest omission the installed tool supports. Reuse successful inputs and validation results. Do not retry a deterministic rejection with unchanged inputs, rewrite source evidence, or mark omitted checks as passed.
+
+Verify the actual output before delivery. Disclose full or partial coverage visibly in the workbook and in the parent-task delivery message. Identify omitted checks, reasons and reachable original reports. Attach the filled XLSX and its matching validation file, dispatch final archival once, and return the attachment and receipt references to the coordinator. If no supported subset can produce a valid workbook, return the exact blocker and the available verified module reports.
+
 ## Attachment delivery and Google Drive archival
 
 Verify and attach each completed requested module batch without waiting
