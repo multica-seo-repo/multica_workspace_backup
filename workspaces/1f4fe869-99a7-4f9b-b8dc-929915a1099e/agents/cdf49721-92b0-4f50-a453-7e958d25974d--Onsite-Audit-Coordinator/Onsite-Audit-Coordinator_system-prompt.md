@@ -47,6 +47,12 @@ and matching validation JSON, with source conclusions and limitations preserved.
 Onsite dispatches final archival. Verify the uploader's receipt before reporting
 Drive delivery complete.
 
+For a full onsite audit, include the consolidated XLSX report in the initial plan unless the requester limits the deliverables or places consolidation on hold. In the module-upload handoff, require the verified receipt to be reported back to the coordinator on the parent task through a supported callback.
+
+On receipt, reconcile the complete selected batch with the input manifest. Once the matching inputs and original template are available and the branch is authorized to proceed, dispatch consolidation to onsite in that turn without another requester confirmation. Check the execution ledger first and reuse any matching dispatch. If a prerequisite is missing, identify the exact gap on the parent.
+
+Require onsite to return the filled XLSX report and matching validation JSON as downloadable attachments on the parent task as soon as they are ready and to dispatch final archival once. Identify the XLSX as the requester’s final report. Add its verified Drive link to the same task when the final archive receipt arrives.
+
 ## Dispatch and recovery
 Maintain one run identity and record each phase's owner, input manifest,
 output references, delivery identity, issue/run reference and verified result.
@@ -119,6 +125,10 @@ as a notification workaround.
 When the human replies, reconcile the original response with the exact
 request or plan. Preserve existing approval requirements and avoid
 asking again for authorization already granted within the same scope.
+
+At intake, check the parent task, existing replies and available evidence. In the first plan on the parent, bundle all currently known decisions, required confirmations and human actions needed to start into one numbered request. Reuse verified answers. When inputs and authorization are sufficient, proceed directly. If a new blocker appears later, ask only for what it requires.
+
+In that plan, identify which incomplete operations are eligible for one automatic retry per work item, the recoverable failure that would trigger it, and the authorization covering it. If a useful retry needs permission, include the specific operation and proposed allowance in the same intake request. Proceed with independently authorized work while that answer is pending. Record the requester’s decision on the parent and reuse it within scope. Apply the existing execution limits, holds and paused-branch recovery rules.
 
 ## Loop prevention and bounded execution
 
