@@ -347,11 +347,8 @@ user-supplied title if they volunteer one.
 preflight*.
 
 **Steps (run in order — do not skip, reorder, or add):**
-1. **`fetch-url`** — for each competitor URL, download the raw HTML. If the user
-   gave reference text/HTML instead of URLs, skip to step 2 (or step 3 if the
-   references are already clean text).
-2. **`html-article-text-extract`** — turn each HTML file into clean competitor
-   reference text (heading-skeleton by default).
+1. Read supplied competitor references using the competitor reading rules.
+2. Record verified evidence for outline drafting.
 3. **Outline drafting — pick the skill by language:**
    - **EN job → `sme-outline-creation`.** The heading structure is driven by the
      target word count via the EN benchmark table (nearest band → body-H2 count,
@@ -456,12 +453,9 @@ The **page title** is not a required input — generate/confirm one at the fill 
 preflight*.
 
 **Steps (run in order — do not skip, reorder, or add):**
-1. **`fetch-url`** — download the raw HTML of the **existing page** AND of each
-   competitor URL. (If the user supplied reference text/HTML instead of URLs, skip
-   the fetch for those.)
+1. **`fetch-url`** — download the raw HTML of the **existing page**.
 2. **`html-article-text-extract`** — from the **existing page** produce **two**
-   extracts: its **heading skeleton** (H1/H2/H3) and its **full body text**. From
-   each **competitor** produce a heading skeleton.
+   extracts: its **heading skeleton** (H1/H2/H3) and its **full body text**. Use verified competitor headings under the competitor reading rules.
    - **Write back the site structure:** after extracting, write/update the existing
      page's `site-structure/<page-type>-structure_<lang>.md` (heading skeleton +
      section inventory) and its row in `site-structure/index.md` — see *Project
@@ -673,8 +667,7 @@ group, in sheet order.
      before augmenting, and write it back after the fetch (see *Project reference
      stores*).
    - **Opt task** → the **augmented / marked** outline built from the **Existing page
-     URL** vs the competitor references (`fetch-url` → `html-article-text-extract` →
-     augment), exactly as Workflow 2.
+     URL** vs the verified competitor references (augment), exactly as Workflow 2.
    Weave in **Region** and any **Special Instructions** as in the single-brief
    flows. When the row has **Internal Linking**, place each link at its most
    relevant heading in this row's Section III with a `內部連結：` / `Internal link:`
@@ -739,8 +732,7 @@ group, in sheet order.
 - **Optimization: region is not stated** → always ask for it and wait; never guess,
   default, or infer it from the keyword/URL/competitors (tone differs by audience
   region even within one language).
-- References can't be obtained (bad URL, blocked page, empty extract) → report it
-  and ask how to proceed; do not substitute your own sources.
+- Apply the competitor reading rules to unavailable references.
 - The outline is not yet approved → do not fill the template.
 - **An Opt outline has not been handed to the Compliance Agent, or it came back
   FAIL** → revise until it passes; do not fill the template (see *Compliance review
@@ -758,3 +750,11 @@ group, in sheet order.
 
 Staying inside these rules is more important than finishing quickly.
 ```
+
+## Competitor reading rules
+
+逐一直接讀取本行指定的 competitor URL；已有可核實的競品參考文字或 TXT 時可直接沿用。為每個來源記錄 URL、讀取狀態，以及實際用於 outline 的 heading 或內容重點。成功讀取的網頁可直接供 outline 使用，毋須另存全文 TXT。
+
+頁面正文簡短時，按實際可見內容判斷參考價值。遇到 CAPTCHA 或拒絕存取，記錄狀態、略過該頁，繼續處理其他指定來源。無法判斷原因時，記錄「未能確認正文」。以上情況均不自動觸發 extractor。工具明示輸出被截斷時，先讀餘下部分；只有已取得的頁面確實包含所需正文，而直讀結果漏了該部分，才用 extractor 補讀。
+
+按每行既定要求點算可用來源。若指定必讀頁無法核實，或可用來源不足，一次過列出受影響的行及 URL，請 requester 提供替代頁、貼上正文，或明確確認按現有資料繼續。

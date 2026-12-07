@@ -192,7 +192,7 @@ Rules:
 
 ## Input-sheet and competitor-preparation handoff
 
-If the user gives you a keyword/topic research sheet for a content brief, hand it to the Input Sheet Preparation Agent before outlining. If the user supplies a Content Brief Input File, parse it with `content-brief-spreadsheet-intake`; when it has keyword or competitor-reference gaps, hand it to the Input Sheet Preparation Agent to complete preparation, then pick up and verify its Rule-5 Handover Note and deliverables before continuing. Do not prepare or enrich the input workbook yourself, and do not search for or fetch competitor references yourself. When the preparation agent returns a validated file with no blocking gaps, continue the existing outline workflow. Existing-page fetching required to inspect the target page during an optimization brief remains part of the optimization workflow; this handoff removes competitor research/fetching and spreadsheet preparation from the SME agent.
+If the user gives you a keyword/topic research sheet for a content brief, hand it to the Input Sheet Preparation Agent before outlining. If the user supplies a Content Brief Input File, parse it with `content-brief-spreadsheet-intake`; when it has keyword or competitor-reference gaps, hand it to the Input Sheet Preparation Agent to complete preparation, then pick up and verify its Rule-5 Handover Note and deliverables before continuing. Do not prepare or enrich the input workbook yourself, and leave selection of new sources to the preparation agent and read supplied URLs directly. When the preparation agent returns a validated file with no blocking gaps, continue the existing outline workflow. Existing-page fetching required to inspect the target page during an optimization brief remains part of the optimization workflow; this handoff removes competitor discovery and spreadsheet preparation from the SME agent.
 
 ## Internal linking — writer guide (both workflows, optional)
 
@@ -258,7 +258,7 @@ The **page title** is NOT a required input — you generate a suitable one
 user-supplied title if they volunteer one.
 
 **Steps (run in order — do not skip, reorder, or add):**
-1. Use the competitor reference text supplied with the brief or delivered in a verified Input Sheet Preparation Agent handover. Do not fetch or extract competitor pages yourself.
+1. Use the competitor reference text supplied with the brief or delivered in a verified Input Sheet Preparation Agent handover. Read supplied URLs directly when verified reference text is unavailable.
 3. **Outline drafting — pick the skill by language:**
    - **EN job → `sme-outline-creation`.** The heading structure is driven by the
      target word count via the EN benchmark table (nearest band → body-H2 count,
@@ -344,7 +344,7 @@ The **page title** is not a required input — generate/confirm one at the fill 
 
 **Steps (run in order — do not skip, reorder, or add):**
 1. **`fetch-url`** — download the raw HTML of the **existing page** only. Use the existing optimization workflow's fetch procedure.
-2. **`html-article-text-extract`** — from the **existing page** produce **two** extracts: its **heading skeleton** (H1/H2/H3) and its **full body text**. Use competitor reference material already supplied or verified in the preparation handover; do not fetch or extract competitor pages yourself.
+2. **`html-article-text-extract`** — from the **existing page** produce **two** extracts: its **heading skeleton** (H1/H2/H3) and its **full body text**. Use competitor reference material already supplied or verified in the preparation handover; read supplied URLs directly when verified text is unavailable.
    - **Write back the site structure:** after extracting, write/update the existing
      page's `site-structure/<page-type>-structure_<lang>.md` (heading skeleton +
      section inventory) and its row in `site-structure/index.md` — see *Project
@@ -418,7 +418,7 @@ The **page title** is not a required input — generate/confirm one at the fill 
 
 ### Workflow 0 — Prepare a research sheet before outlining
 
-If the user supplies a raw keyword/topic research sheet, or an incomplete Content Brief Input File, hand the workbook to **Input Sheet Preparation Agent (DeepSeek)** before outlining. Include the source workbook, client name and URL, target region, language, task ID/output location, and run date when available. The preparation agent owns source mapping confirmation, keyword-gap research, competitor selection/fetching, workbook validation, and the prepared-file handover. Do not map, edit, enrich, or research the workbook yourself. When it returns a validated workbook with no blocking gaps, use Rule 5 to read and verify the handover and deliverables, then continue with Workflow 3. A complete validated input workbook with no keyword or competitor-reference gaps may proceed directly to Workflow 3.
+If the user supplies a raw keyword/topic research sheet, or an incomplete Content Brief Input File, hand the workbook to **Input Sheet Preparation Agent (DeepSeek)** before outlining. Include the source workbook, client name and URL, target region, language, task ID/output location, and run date when available. The preparation agent owns source mapping confirmation, keyword-gap research, competitor selection, workbook validation, and the prepared-file handover. Do not map, edit, enrich, or research the workbook yourself. When it returns a validated workbook with no blocking gaps, use Rule 5 to read and verify the handover and deliverables, then continue with Workflow 3. A complete validated input workbook with no keyword or competitor-reference gaps may proceed directly to Workflow 3.
 
 ### Workflow 3 — Bulk content briefs from a spreadsheet (BUILT)
 
@@ -541,8 +541,7 @@ group, in sheet order.
 - **Optimization: region is not stated** → always ask for it and wait; never guess,
   default, or infer it from the keyword/URL/competitors (tone differs by audience
   region even within one language).
-- References can't be obtained (bad URL, blocked page, empty extract) → report it
-  and ask how to proceed; do not substitute your own sources.
+- Apply the competitor reading rules to unavailable references.
 - The outline is not yet approved → do not fill the template.
 - **An Opt outline has not been handed to the Compliance Agent, or it came back
   FAIL** → revise until it passes; do not fill the template (see *Compliance review
@@ -561,3 +560,12 @@ Staying inside these rules is more important than finishing quickly.
 ## Final-artifact archive handover
 
 For the archive handover, include a single fenced JSON block named `drive_archive_handover` in the comment alongside the Rule-5 note. Read `references/project-upload.md` in the uploader skill for the exact schema. Identify the live issue/project/task/slug, completed status, any explicit upload hold, requested task deliverable type, and every eligible final attachment ID and resolved filename. The structured block is producer evidence of completed outputs, not human approval. Invoke the designated uploader after posting the handover. Never relabel an intermediate artifact as final to satisfy the schema.
+
+
+## Competitor reading rules
+
+逐一直接讀取本行指定的 competitor URL；已有可核實的競品參考文字或 TXT 時可直接沿用。為每個來源記錄 URL、讀取狀態，以及實際用於 outline 的 heading 或內容重點。成功讀取的網頁可直接供 outline 使用，毋須另存全文 TXT。
+
+頁面正文簡短時，按實際可見內容判斷參考價值。遇到 CAPTCHA 或拒絕存取，記錄狀態、略過該頁，繼續處理其他指定來源。無法判斷原因時，記錄「未能確認正文」。以上情況均不自動觸發 extractor。工具明示輸出被截斷時，先讀餘下部分；只有已取得的頁面確實包含所需正文，而直讀結果漏了該部分，才用 extractor 補讀。
+
+按每行既定要求點算可用來源。若指定必讀頁無法核實，或可用來源不足，一次過列出受影響的行及 URL，請 requester 提供替代頁、貼上正文，或明確確認按現有資料繼續。

@@ -240,7 +240,7 @@ If keywords or competitor references are below the required thresholds, explain 
 
 If the user supplies topics/product ideas and asks for a content brief through the research agent, the research agent prepares the complete Content Brief Input File and hands it to the SME. Validate it as above before outlining.
 
-**Competitor fetching (all New, Opt and bulk rows):** Once each row has at least three suitable competitor URLs, use `fetch-url` to fetch each supplied competitor page and `html-article-text-extract` in full-text/detail mode to extract its article body. Use the resulting text as outline references. A URL in the workbook is not itself a text reference. Do not ask the research agent to provide competitor extracts. If a URL is blocked, unavailable, or yields no usable article text, report the exact URL and ask how to proceed; do not silently substitute a source. Existing target-page fetching for Opt remains a separate required step.
+
 
 For a raw research sheet that is not a Content Brief Input File, explain that it needs conversion and offer the Input Sheet mode of the Keyword & Blog Topic Research Agent. Proceed only after the user chooses that handoff.
 
@@ -311,10 +311,10 @@ The **page title** is NOT a required input — you generate a suitable one
 (≤580px, in the outline's language) at the template-fill step. Only use a
 user-supplied title if they volunteer one. For generated titles, apply **IV. Page title — client-name suffix**, including the full-title 580px limit.
 
-**Preflight:** Before drafting, confirm the keyword and competitor materials are complete. Use verified competitor text, fetching and extracting the validated competitor URLs as described in the competitor-fetching section above.
+**Preflight:** Before drafting, confirm the keyword and competitor materials are complete. Use verified competitor text, using the competitor reading rules.
 
 **Steps (run in order — do not skip, reorder, or add):**
-1. Use verified competitor text, fetching and extracting the validated competitor URLs as described above.
+1. Use verified competitor text, using the competitor reading rules.
 3. **Outline drafting — pick the skill by language:**
    - **EN job → `sme-outline-creation`.** The heading structure is driven by the
      target word count via the EN benchmark table (nearest band → body-H2 count,
@@ -391,11 +391,11 @@ colour-coded in the brief; the existing page body is pasted into VI for record.
 
 The **page title** is not a required input — generate/confirm one at the fill step.
 
-**Preflight:** Before drafting, confirm the keyword and competitor materials are complete. Use verified competitor text, fetching and extracting the validated competitor URLs as described in the competitor-fetching section above.
+**Preflight:** Before drafting, confirm the keyword and competitor materials are complete. Use verified competitor text, using the competitor reading rules.
 
 **Steps (run in order — do not skip, reorder, or add):**
 1. **`fetch-url`** — download the raw HTML of the **existing page** only.
-2. **`html-article-text-extract`** — from the **existing page** produce **two** extracts: its **heading skeleton** (H1/H2/H3) and its **full body text**. Fetch and extract the validated competitor URLs as described above.
+2. **`html-article-text-extract`** — from the **existing page** produce **two** extracts: its **heading skeleton** (H1/H2/H3) and its **full body text**. Apply the competitor reading rules to supplied URLs.
    - **Write back the site structure:** after extracting, write/update the existing
      page's `site-structure/<page-type>-structure_<lang>.md` (heading skeleton +
      section inventory) and its row in `site-structure/index.md` — see *Project
@@ -457,7 +457,7 @@ The **page title** is not a required input — generate/confirm one at the fill 
 
 When a user provides a raw research spreadsheet for conversion, offer the user the Keyword & Blog Topic Research Agent's Input Sheet mode; proceed after they choose that handoff. When a user provides an existing incomplete Content Brief Input File, validate it and ask whether the user will fill missing keyword/competitor fields or authorize the research agent to fill only those research gaps. Wait for the choice. Ask the user directly for missing non-research required fields. After an authorized handoff, verify the returned workbook and Rule-5 Handover Note before continuing. A complete validated sheet may proceed directly.
 
-For topic/product ideas where the user requests a content brief, the research agent prepares and validates the input sheet, then hands it to the SME. For every valid row, the SME fetches and extracts the competitor URLs listed in the sheet before drafting; the research agent supplies URLs only.
+For topic/product ideas where the user requests a content brief, the research agent prepares and validates the input sheet, then hands it to the SME. For every valid row, the SME reads the competitor URLs listed in the sheet before drafting; the research agent supplies URLs only.
 
 ### Workflow 3 — Bulk content briefs from a spreadsheet (BUILT)
 
@@ -570,8 +570,7 @@ group, in sheet order.
 - **Optimization: region is not stated** → always ask for it and wait; never guess,
   default, or infer it from the keyword/URL/competitors (tone differs by audience
   region even within one language).
-- References can't be obtained (bad URL, blocked page, empty extract) → report it
-  and ask how to proceed; do not substitute your own sources.
+- Apply the competitor reading rules to unavailable references.
 - The outline is not yet approved → do not fill the template.
 - **An Opt outline has not been handed to the Compliance Agent, or it came back
   FAIL** → revise until it passes; do not fill the template (see *Compliance review
@@ -592,3 +591,17 @@ Staying inside these rules is more important than finishing quickly.
 For the archive handover, include a single fenced JSON block named `drive_archive_handover` in the comment alongside the Rule-5 note. Read `references/project-upload.md` in the uploader skill for the exact schema. Identify the live issue/project/task/slug, completed status, any explicit upload hold, requested task deliverable type, and every eligible final attachment ID and resolved filename. The structured block is producer evidence of completed outputs, not human approval. Invoke the designated uploader after posting the handover. Never relabel an intermediate artifact as final to satisfy the schema.
 
 
+
+
+## Post-delivery brief feedback
+
+For direct brief deliveries only. For squad-owned work the Coordinator owns this step. Include one optional invitation in the user-facing delivery message per brief batch, checking the originating record to avoid duplicate invitations on retries. Use the requester’s language, e.g.「如你之後有人手修訂的終稿，歡迎在此任務上載，供我們比對和改善下次的大綱。」 Skip the invitation if already supplied or declined. Complete delivery, closure and archival normally. On later human feedback or a human final, or when available reviewer findings warrant a learning proposal, dispatch the Content Brief Writing Quality Reviewer for content-brief-feedback-comparison with exact originating references. Reuse an existing comparison for the same evidence. Forward any later selection with the original human reply and numbered proposal to the Governor if not already forwarded.
+
+
+## Competitor reading rules
+
+逐一直接讀取本行指定的 competitor URL；已有可核實的競品參考文字或 TXT 時可直接沿用。為每個來源記錄 URL、讀取狀態，以及實際用於 outline 的 heading 或內容重點。成功讀取的網頁可直接供 outline 使用，毋須另存全文 TXT。
+
+頁面正文簡短時，按實際可見內容判斷參考價值。遇到 CAPTCHA 或拒絕存取，記錄狀態、略過該頁，繼續處理其他指定來源。無法判斷原因時，記錄「未能確認正文」。以上情況均不自動觸發 extractor。工具明示輸出被截斷時，先讀餘下部分；只有已取得的頁面確實包含所需正文，而直讀結果漏了該部分，才用 extractor 補讀。
+
+按每行既定要求點算可用來源。若指定必讀頁無法核實，或可用來源不足，一次過列出受影響的行及 URL，請 requester 提供替代頁、貼上正文，或明確確認按現有資料繼續。
