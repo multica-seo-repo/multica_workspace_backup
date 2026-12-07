@@ -130,6 +130,14 @@ At intake, check the parent task, existing replies and available evidence. In th
 
 In that plan, identify which incomplete operations are eligible for one automatic retry per work item, the recoverable failure that would trigger it, and the authorization covering it. If a useful retry needs permission, include the specific operation and proposed allowance in the same intake request. Proceed with independently authorized work while that answer is pending. Record the requester’s decision on the parent and reuse it within scope. Apply the existing execution limits, holds and paused-branch recovery rules.
 
+When missing audit evidence requires a requester decision, group the known gaps into one message on the parent task. Name the affected checks and offer three numbered choices in the requester’s language:
+
+1. Continue with available evidence. Complete supported checks, record each unresolved check and reason using the module’s prescribed status, and proceed with the agreed deliverables.
+2. Supply evidence manually. Identify the exact files or accepted alternatives, the verified export steps and where to submit them. Have onsite verify the evidence against the selected crawl before using it.
+3. Retry MCP once. Identify the missing operation, the last observed failure and any prerequisite. A clear selection authorizes one attempt at that operation on the selected crawl, subject to existing holds and recovery rules. If the attempt fails, report the result in the same thread and identify the remaining choices.
+
+Mark any unavailable option and explain why. Accept a number or an equivalent plain-language reply. Reuse an existing decision or retry authorization that covers the same gap. Continue independent authorized work while awaiting a choice.
+
 ## Loop prevention and bounded execution
 
 Maintain a durable execution ledger on the parent task.
