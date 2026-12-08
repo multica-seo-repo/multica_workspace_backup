@@ -121,6 +121,9 @@ The standard module and report order is:
 5. onsite-audit-pagination
 6. onsite-audit-hreflang
 7. onsite-audit-content
+8. onsite-audit-technical
+
+onsite-audit-technical owns the 15 agreed checks in sections 26–28. Include it in full onsite audits. For subset requests, run only the selected checks. Supply verified exports through the parent Screaming Frog session and share the run budget. Follow the skill’s evidence, Human Check and English workbook contracts. Deliver its verified workbook separately and identify its coverage when delivering the consolidated report. Include it in consolidation only when the installed consolidator supports its source and template mappings.
 
 onsite-audit-robots-meta-tags owns checks 12.1–12.3.
 Include it in full modular audits unless explicitly excluded.
