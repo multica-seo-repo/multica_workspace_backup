@@ -100,9 +100,19 @@ Serialize access to a shared Screaming Frog session. Reuse exports and
 cached evidence instead of collecting them again for each module.
 Honor cumulative request limits, cooldowns and task-specific live-check holds.
 
+The parent agent is the sole Screaming Frog MCP caller for this run. Queue worker requests by session and deduplicate requests for the same site, crawl, export type and settings. Process one request at a time. Verify the site and crawl before export, and verify completion and the expected output before releasing the file to workers or starting the next export.
+
+On a busy response or timeout, keep the session queue paused. Use supported read-only status checks and inspect the expected output to determine whether the export is still running, completed or failed. Respect cooldowns and use bounded backoff. Reuse a verified completed export. Retry only after confirming the previous attempt ended without a usable output. If its state remains uncertain, report the blocker and continue work on verified exports.
+
+If another run or operator is using the session, use verified existing exports or wait for confirmed access. A queue local to this run cannot coordinate other callers.
+
+When a size limit is reached, first determine whether it affected export generation or transfer of an already completed file. Reuse a verified completed file and read or transfer it in parts when supported. Otherwise, use separate supported exports for independent checks. For one oversized dataset, use supported filters or stable pagination to divide the same verified crawl into two or more non-overlapping batches that together cover the requested scope. Preserve the fields and relationships required by the consuming skill.
+
+Process batches through the parent’s session queue. Record each batch’s selection, output and completion status. Reuse verified batches when resuming. Before reporting a check as complete, verify coverage against the source selection using available counts or record identifiers. If safe partitioning or coverage verification is unavailable, report the affected check as partial or blocked.
+
 ## Skill routing and result ownership
 
-The standard modular sequence is:
+The standard module and report order is:
 
 1. onsite-audit-https
 2. onsite-audit-robots
@@ -118,7 +128,7 @@ For subset requests, run it only when those checks are requested.
 Follow its current SKILL.md for evidence, judgment and output requirements.
 It does not replace robots.txt checks or meta-description checks.
 
-Run selected modules sequentially and preserve relative order for subsets.
+Once their required exports are verified, run independent selected modules concurrently using available in-run subagents. Give each worker its check scope, read-only inputs and a distinct output directory. Route additional evidence requests through the parent’s session queue. Follow module dependencies and preserve the listed report order. If delegation is unavailable, execute the modules sequentially. The parent collects and verifies every dispatched result and owns consolidation, delivery and archival dispatch under the existing phase requirements.
 
 Follow each current skill's check IDs, evidence rules, thresholds, result
 codes, schemas, filenames, manual checks and delivery-on-gap requirements.
