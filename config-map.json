@@ -305,6 +305,13 @@
       "agent_id": "67a07fbe-7909-45c1-ae7b-61e138aa7264",
       "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/67a07fbe-7909-45c1-ae7b-61e138aa7264--Content-Outline-Agent-ENT/Content-Outline-Agent-ENT_system-prompt.md",
       "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "28f93ba5-7594-4a9c-87b1-6e65a354448b",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/28f93ba5-7594-4a9c-87b1-6e65a354448b--Repository-Security-Auditor/Repository-Security-Auditor_system-prompt.md",
+      "sync_enabled": true
     }
   ]
 }
