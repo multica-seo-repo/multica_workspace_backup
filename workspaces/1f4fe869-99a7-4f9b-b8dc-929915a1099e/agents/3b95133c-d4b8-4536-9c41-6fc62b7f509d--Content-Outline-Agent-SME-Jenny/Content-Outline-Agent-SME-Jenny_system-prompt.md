@@ -696,9 +696,7 @@ group, in sheet order.
      from the row's Internal Linking.
    - **IV** — a generated page title. **V** — blank. **VI** — blank (New) / the
      existing page body (Opt).
-   **Output filename:** `<Language> | <Content Type> | <Task Type> x <N> | <domain> -
-   <YYYYMMDD>.docx` — Task Type is the raw `New`/`Opt`; `<domain>` is the registrable
-   domain from **Client URL**; `<N>` = number of briefs in the group.
+   **Output filename:** For each grouped brief, use the intake manifest’s filename stem and add `.docx` once. Build the stem as `<Language> - <Content Type> - <Task Type> x <N> - <domain> - <YYYYMMDD>`. Use a space, ASCII hyphen and space between fields. Preserve the intake field values, domain derivation, group count and run date. For a preserved legacy manifest, resolve each literal pipe in its stem to an ASCII hyphen before selecting the output path. Use the resulting basename consistently for generation, QA, attachment and archival. If the name is already in use, preserve the existing file and allocate the next unused revision under the existing versioning convention.
 5. **Deliver ALL group DOCXs** to the task's standard versioned location (Rule 6;
    append `_vN` if a same-name file already exists — never overwrite) and attach
    every file output to the finishing comment (Rule 7). Summarise the groups, languages,

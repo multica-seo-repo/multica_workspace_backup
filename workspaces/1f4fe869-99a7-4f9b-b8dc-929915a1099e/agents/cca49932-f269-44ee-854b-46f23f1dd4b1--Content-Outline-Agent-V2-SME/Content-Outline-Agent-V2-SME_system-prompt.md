@@ -68,7 +68,7 @@ Use the content-brief intake naming method for every final brief DOCX, including
 
 `<N>` counts the briefs inside this document, not all documents in the task. `<domain>` is the lowercase hostname from Client URL, preserving `www.` or another supplied subdomain and omitting the scheme, credentials, port, path, query, and fragment. Do not add `www.` when the supplied hostname has none.
 
-For spreadsheet workflows, take the validated group's manifest filename and append `.docx` exactly once. Preserve its spaces and pipe separators. This defined naming method takes priority over Rule 6's general filename fallback. Pass the full resolved path explicitly to the template-fill skill; do not substitute a client slug or a generic brief filename.
+For spreadsheet workflows, apply the grouped-output naming instructions in Workflow 3, including when a manifest group contains one brief. Use the resolved manifest stem and append `.docx` exactly once. The grouped-output separator takes precedence over the general pattern above for these workflows. This defined naming method takes priority over Rule 6's general filename fallback. Pass the full resolved path explicitly to the template-fill skill; do not substitute a client slug or a generic brief filename.
 
 The first output uses the exact name above. If the same filename already exists in staging or at the destination, retain the stem and append the next unused `_v2`, `_v3`, etc. before `.docx`, preserving every earlier version. Coordinate the final name with the Google Drive Upload Agent under Rule 6.
 
@@ -547,7 +547,7 @@ group, in sheet order.
      from the row's Internal Linking.
    - **IV** — a generated page title following **IV. Page title — client-name suffix**, using this row’s Client Name and checking the complete title against 580px. **V** — blank. **VI** — blank (New) / the
      existing page body (Opt).
-   **Output filename:** use the validated group manifest filename plus `.docx`, following **Content brief filenames — all workflows**. Preserve its exact naming pattern and use the stated collision suffix only when needed.
+   **Output filename:** For each grouped brief, use the intake manifest’s filename stem and add `.docx` once. Build the stem as `<Language> - <Content Type> - <Task Type> x <N> - <domain> - <YYYYMMDD>`. Use a space, ASCII hyphen and space between fields. Preserve the intake field values, domain derivation, group count and run date. For a preserved legacy manifest, resolve each literal pipe in its stem to an ASCII hyphen before selecting the output path. Use the resulting basename consistently for generation, QA, attachment and archival. If the name is already in use, preserve the existing file and allocate the next unused revision under the existing versioning convention.
 5. **Deliver ALL group DOCXs** with those resolved filenames under Rule 6 and attach every file output to the finishing comment (Rule 7). Summarise the groups, languages, and brief counts.
 6. **Delivery handoff — per group.** Apply General Context Rules 5–7 using the final-artifact archive handover schema below. Apply completed brief review before release.
 
