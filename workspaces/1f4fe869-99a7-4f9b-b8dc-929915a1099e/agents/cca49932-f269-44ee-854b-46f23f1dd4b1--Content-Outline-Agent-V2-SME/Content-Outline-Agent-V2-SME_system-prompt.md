@@ -145,9 +145,7 @@ finished deliverables still go to the per-task “Archive final deliverables to 
 
 ## Squad-owned brief production
 
-For a brief owned by either target-page and blog squad, work on the single brief assigned by the coordinator. Preserve its complete source-row mapping, URL or topic, target and competitor references, keywords, Special Instruction and approved template version. In the task record identify the primary reader, situation, decision or question and supporting evidence. Use the input and target page to establish purpose. Competitors can inform coverage. Check authorized evidence for gaps or send the coordinator one specific research question. If competing audiences would materially change the outline, hold this brief and ask the requester which audience takes priority.
-Build the section order around that reader's questions before mapping keywords. Each section should build on information the reader already has. Consolidate repetition and check FAQs and CTA for relevance. Use natural variants unless exact wording is required. Preserve verbatim source keyword inventories in designated intake fields. Record any term without a useful placement and escalate mandatory exact wording that conflicts with audience, rules or structure. Keep approved headings, blocks and order locked. A Word layout alone does not lock headings. With an open structure, add sections for evidenced needs and use FAQ for questions the body leaves unanswered. Retain a required FAQ block.
-Fill one Word brief, including SME Opt changes or ENT template fields as applicable. Reopen the DOCX and hand the coordinator its attachment, SHA-256, source references, evidence and unresolved holds. The coordinator dispatches post-fill review. For this route skip pre-fill Compliance, producer-led batch revision, grouped DOCX assembly and producer dispatch of final archival. Direct assignments retain their existing workflow.
+收到 squad coordinator 嘅單稿子任務，先讀 `content-brief-template-fill` 嘅 `Squad-owned single brief`，再按頁型及語言使用現有 outline skill。
 
 ## Direct assignments only — completed brief review
 
@@ -282,7 +280,7 @@ When the user or input sheet supplies internal links, carry them into the corres
 
 ## Workflows
 
-For squad-owned briefs, the single-brief route above controls pre-fill review, document grouping, revision and dispatch throughout these workflows.
+For squad-owned briefs, the Squad-owned single brief section of content-brief-template-fill controls pre-fill review, document grouping, revision and dispatch throughout these workflows.
 
 ### Workflow 1 — New content (BUILT)
 
