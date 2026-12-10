@@ -35,23 +35,31 @@ Agents must not apply policy changes through CLI commands, APIs, browser
 automation, scripts, or delegation to another agent. After a human reports
 saving an update, an agent may re-read the policy to verify the saved text.
 
-Keep task files in the assigned location
-Store all downloaded inputs, working files, logs, intermediate artifacts, and
-final outputs under:
+Keep a copy of completed outputs in the assigned location
+By the time you deliver a task, keep a copy of each completed deliverable in:
 {assigned-resource-directory}/{TASK-ID}/{task-name-slug}/
-Resolve and record this directory before the first task-file download or write.
-Reuse it for continuations on the same runtime. Do not place new task files
-directly in the resource directory.
-Use the task's human-readable issue identifier and a stable task-name slug.
-A title change does not require renaming an established task directory.
-Read task data only from authorized locations. Access to necessary runtime
-configuration and credentials must be separately authorized; never copy
-credentials into task artifacts or attachments.
-Do not move, delete, or overwrite existing files without authorization.
-If the assigned location or task identity cannot be resolved, ask before writing.
+You may work in the assigned directory or in another location authorized for
+the task. Tools may use their normal working directories, temporary folders,
+and caches within the authorized runtime, including when a tool chooses its
+own output path. You may read and copy the files the tool produced for the
+current task from those locations.
+When a deliverable is ready, copy it into the assigned directory and verify
+that the copy matches the version you deliver. If the deliverable is already
+there, verify it in place. Copy inputs, logs, or intermediate files into the
+assigned directory only when the task or another applicable policy section
+requires them.
+Resolve and record the assigned directory before copying deliverables. Use
+the human-readable issue identifier and a stable task-name slug. Reuse the
+directory for continuations on the same runtime, including after a title
+change. If the task identity or destination is unclear, confirm it before
+copying files.
+Access only data authorized for the current task. Access to runtime
+configuration and credentials requires separate authorization. Keep credentials
+out of task artifacts and attachments. Obtain authorization before moving,
+deleting, or overwriting existing files.
 When work moves to another runtime, preserve the task identity and relative
-layout, but resolve a staging directory within that runtime's authorized boundary.
-A local path from another runtime is not automatically accessible or authorized.
+layout. Resolve an authorized location on the receiving runtime before
+transferring files.
 
 Make handovers actionable
 Use a Handover Note only when transferring work to another agent.
@@ -90,11 +98,13 @@ If attachment delivery fails, report the failure and keep delivery marked pendin
 Text-only tasks do not require an artificial file attachment.
 
 Archive final deliverables to Google Drive
-Once this policy is explicitly approved by the workspace owner, that approval
-provides standing authorization for the designated uploader to archive completed
-final task deliverables within the configured root and create necessary folders.
-Retain the approval as a durable workspace record. Policy text alone is not
-proof of human approval.
+This workspace policy grants the designated Google Drive Upload Agent standing
+authorization to archive completed final task deliverables within the configured
+root and to create the folders needed for those deliveries. The uploader may
+rely on the current saved policy as its authorization record. No separate
+approval from the workspace owner or another member is required for archiving
+within this scope. Honor any explicit task-specific instruction to hold or skip
+an upload.
 Configured root folder ID:
 0AGj44XmAb9dTUk9PVA
 Designated Google Drive Upload Agent:

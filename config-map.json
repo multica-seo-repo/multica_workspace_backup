@@ -319,6 +319,48 @@
       "agent_id": "4245388e-4132-4047-aa06-102bbda1be83",
       "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/4245388e-4132-4047-aa06-102bbda1be83--onsite-audit-agent-2026-10-26-Daniel/onsite-audit-agent-2026-10-26-Daniel_system-prompt.md",
       "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "9efc1af4-f40d-4467-b12b-888d52cba2a7",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/9efc1af4-f40d-4467-b12b-888d52cba2a7--Content-Agent-V2-Yao/Content-Agent-V2-Yao_system-prompt.md",
+      "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "2b3345c1-4245-406d-af54-e26ff657360d",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/2b3345c1-4245-406d-af54-e26ff657360d--Onsite-Checklist/Onsite-Checklist_system-prompt.md",
+      "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "95b1afc9-c5f7-4603-b1ce-61ca7e91b508",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/95b1afc9-c5f7-4603-b1ce-61ca7e91b508--CC-Content-Brief-Agent/CC-Content-Brief-Agent_system-prompt.md",
+      "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "16d1f13d-d30f-4613-8300-8de93650088a",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/16d1f13d-d30f-4613-8300-8de93650088a--HTML-Brief-Cleaner/HTML-Brief-Cleaner_system-prompt.md",
+      "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "dd42b3b7-ffc6-4a2b-a805-f00b15822519",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/dd42b3b7-ffc6-4a2b-a805-f00b15822519--Onsite-Checklist-v3-Brian/Onsite-Checklist-v3-Brian_system-prompt.md",
+      "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "ca2388be-183e-4124-a770-3c6e70435464",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/ca2388be-183e-4124-a770-3c6e70435464--Content-Network-Coordinator/Content-Network-Coordinator_system-prompt.md",
+      "sync_enabled": true
     }
   ]
 }
