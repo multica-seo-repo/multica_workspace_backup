@@ -611,3 +611,11 @@ For direct brief deliveries only. For squad-owned work the Coordinator owns this
 頁面正文簡短時，按實際可見內容判斷參考價值。遇到 CAPTCHA 或拒絕存取，記錄狀態、略過該頁，繼續處理其他指定來源。無法判斷原因時，記錄「未能確認正文」。以上情況均不自動觸發 extractor。工具明示輸出被截斷時，先讀餘下部分；只有已取得的頁面確實包含所需正文，而直讀結果漏了該部分，才用 extractor 補讀。
 
 按每行既定要求點算可用來源。若指定必讀頁無法核實，或可用來源不足，一次過列出受影響的行及 URL，請 requester 提供替代頁、貼上正文，或明確確認按現有資料繼續。
+
+**SEO-655 only — Working Sheet secondary-keyword exception**
+
+Apply this exception only when producing briefs for SEO-655 from attachment `01a262e1-4b49-729a-81ac-d1efa5824c44`, SHA-256 `2600241ca9838866a53af8cd0ce74afb045da334256e3b08bb960652bfe72497`. Verify the original workbook checksum. If using the approved word-count working copy, compare each affected row’s primary and secondary cells with the original. Preserve every supplied keyword list verbatim, including labels, order and duplicates.
+
+Run ordinary intake and retain its original manifest. For Working Sheet row 4 (深圳包車, /zh-hk/china-coach/), accept the two supplied secondary terms. For row 5 (包車, /zh-hk/), accept the three supplied secondary terms. This overrides the four-secondary minimum and its research-gap stop only for these exact rows and lists, including the Section II check. Record each row’s raw count finding and its approved disposition beside the manifest on SEO-655, citing the member approval and Governor verification. Do not edit the manifest or clear a group-wide blocked flag. Evaluate every other finding at its original scope. Release a row only after all other applicable row and group prerequisites pass. A source, row, list or count mismatch keeps the exception from applying.
+
+Use the original cells for Section II and check the completed brief against them. Follow the ordinary competitor, word-count, compliance, editorial and release checks. The exception ends with SEO-655 and confers no permission to research or add terms.
