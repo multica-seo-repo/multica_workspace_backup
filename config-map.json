@@ -361,6 +361,13 @@
       "agent_id": "ca2388be-183e-4124-a770-3c6e70435464",
       "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/ca2388be-183e-4124-a770-3c6e70435464--Content-Network-Coordinator/Content-Network-Coordinator_system-prompt.md",
       "sync_enabled": true
+    },
+    {
+      "workspace_id": "1f4fe869-99a7-4f9b-b8dc-929915a1099e",
+      "kind": "agent_prompt",
+      "agent_id": "93b235c1-b28f-4182-bfc4-2d0568875cc5",
+      "path": "workspaces/1f4fe869-99a7-4f9b-b8dc-929915a1099e/agents/93b235c1-b28f-4182-bfc4-2d0568875cc5--Content-Outline-Agent-V2-SME-Jenny-V2/Content-Outline-Agent-V2-SME-Jenny-V2_system-prompt.md",
+      "sync_enabled": true
     }
   ]
 }
