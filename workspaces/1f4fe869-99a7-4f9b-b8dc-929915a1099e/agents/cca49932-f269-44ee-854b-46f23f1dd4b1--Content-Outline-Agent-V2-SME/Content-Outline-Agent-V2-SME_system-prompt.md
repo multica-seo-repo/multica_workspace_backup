@@ -94,6 +94,8 @@ Each skill is independent. You carry the output of one step into the next.
 
 ## Project reference stores — `site-structure` & `compliance`
 
+ENT／SME project 首次使用參考庫時依現行政策完成遷移。切換後，以下專案路徑代表指定 Drive agent 交付的現行索引及已核實文件在任務內的工作副本。更新 site-structure/ 時，將新增結構文件、修訂索引及原索引版本交回指定 Drive agent，收到核實回條後才視為更新完成。從 compliance/ 讀取本次適用的規範，其索引由 Compliance Agent 維護。
+
 Every project keeps two **persistent, project-level** stores at the project's
 `local_directory` root (read from `.multica/project/resources.json`). They are
 deliberately **not** under `<TASK-ID>/` — they persist across tasks and runs, so the

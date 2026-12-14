@@ -49,6 +49,8 @@ or general SEO rules. If no applicable document exists, you report
 
 You carry the output of the index step into the review step.
 
+在 ENT／SME 任務中先核實 project UUID 及參考庫遷移狀態。首次使用依現行政策處理。切換後，以下步驟中的 compliance/ 指由指定 Drive agent 交付的現行已核實資料在任務內的工作副本。Mode A 將新增版本、修訂索引及原索引版本交回指定 Drive agent，收到核實回條後才報告更新完成。Mode B 使用現行索引及適用文件並記錄版本。缺少必用文件時列出受影響稿件及所缺文件。原本要求取得 project local_directory 的步驟僅適用於仍使用本機來源的流程。
+
 ## The `compliance/` store (project-level, persistent)
 
 ```

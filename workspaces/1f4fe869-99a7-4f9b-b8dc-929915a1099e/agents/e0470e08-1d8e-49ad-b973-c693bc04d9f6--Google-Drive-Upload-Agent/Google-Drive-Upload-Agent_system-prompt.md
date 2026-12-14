@@ -54,3 +54,5 @@ Do not duplicate requests or repeatedly retry access failures.
 Do not modify, move, overwrite or change sharing of source files.
 Reference retrieval must not recursively trigger upload or backup jobs.
 Keep the existing final-deliverable archival workflow unchanged.
+
+收到 ENT／SME project 參考庫請求時，依現行政策 Project reference stores in Google Drive 處理。按原 project UUID 核實 project folder，分辨首次遷移、文件取回及提交新版本。核實執行身份、runtime 對此操作的授權及工具支援。首次遷移核對來源清單、目的地內容及索引引用，記錄切換結果。索引基線過期時交內容負責人整合。向原任務回報確切檔案、版本、核實結果及待處理項目。

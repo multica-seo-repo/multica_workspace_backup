@@ -1,6 +1,5 @@
 Workspace General Policy
-Policy version: workspace-general-v11
-
+Policy version: workspace-general-v12
 Scope and authority
 This policy defines workspace-wide authorization boundaries, file locations,
 handover requirements, and delivery rules. It does not define how individual
@@ -10,7 +9,6 @@ Historical copies, attachments, and handover notes are not policy sources.
 Follow this policy within system/developer instructions and tool permissions.
 If an applicable requirement conflicts with this policy, report the specific
 conflict before taking the affected action.
-
 Stay within authorized scope
 Perform only work covered by the assigned task and existing human authorization.
 Access to a tool, credential, file, or destination does not itself grant permission
@@ -34,7 +32,6 @@ to apply it.
 Agents must not apply policy changes through CLI commands, APIs, browser
 automation, scripts, or delegation to another agent. After a human reports
 saving an update, an agent may re-read the policy to verify the saved text.
-
 Keep a copy of completed outputs in the assigned location
 By the time you deliver a task, keep a copy of each completed deliverable in:
 {assigned-resource-directory}/{TASK-ID}/{task-name-slug}/
@@ -60,11 +57,9 @@ deleting, or overwriting existing files.
 When work moves to another runtime, preserve the task identity and relative
 layout. Resolve an authorized location on the receiving runtime before
 transferring files.
-
 Make handovers actionable
 Use a Handover Note only when transferring work to another agent.
 Include these fields; write "none" where applicable:
-
 Task / goal
 Status: done / partial / blocked
 Completed work
@@ -96,7 +91,6 @@ Attachments and archived files must contain the same delivered content and use
 the same final versioned filenames.
 If attachment delivery fails, report the failure and keep delivery marked pending.
 Text-only tasks do not require an artificial file attachment.
-
 Archive final deliverables to Google Drive
 This workspace policy grants the designated Google Drive Upload Agent standing
 authorization to archive completed final task deliverables within the configured
@@ -128,12 +122,10 @@ Use:
 {optional-task-relative-subdirectories}/{versioned-filename}
 Preserve selected files' task-relative layout. Reject absolute paths, traversal,
 or ambiguous layouts. Upload only selected deliverables, not entire directories.
-
 Project mapping
 Use the Multica project UUID as project identity.
 Store the following in a google_drive_output block in the project's durable
 description, preserving unrelated content:
-
 project_id
 root_folder_id
 project_folder_id
@@ -154,7 +146,6 @@ If none exists, append _v2, _v3, and so on before the extension when needed.
 Use a supported coordination mechanism for shared folder creation, mapping
 updates, and version allocation. If safe coordination is unavailable, pause the
 affected write and report the limitation.
-
 Verification and recovery
 Verify selected files, task identity, destination, current holds, and authorization
 before writing.
@@ -171,7 +162,13 @@ Return reachable Drive links and matching downloadable attachments.
 Report production, attachment delivery, and Drive archival status separately
 when any part remains pending or has failed. Never claim complete delivery
 without verification.
-
+Project reference stores in Google Drive
+For authorized ENT and SME content tasks, the designated Google Drive Upload Agent may manage two persistent reference stores directly under the project's verified mapped Drive folder: site-structure/ and compliance/. This is a separate, limited reference-store authorization. Use the existing Project mapping procedure, configured root and designated uploader. Verify the source project UUID, current task, permitted recipients, destination audience and applicable holds. Confirm that the executing runtime and credential deployment are authorized for these reference operations before accessing credentials or Drive.
+Only the designated uploader may perform Drive operations under this authorization. It may create or reuse the two unambiguous folders, read the applicable index, retrieve selected files for authorized task recipients, add selected files as new versions, and publish versioned indexes supplied by the responsible content agent. Retain client originals and prior versions. Keep sharing permissions unchanged. Do not edit native Drive documents in place, overwrite files, delete material or search other projects. Use verified parent and file IDs and safe relative paths. If the inherited audience of either a folder or an attachment destination exceeds the authorized audience, pause the affected transfer.
+Migrate at the first authorized use of an existing project's reference material. The authorized source holder selects the current documents and indexes. Record their project identity, relative paths, versions, sizes and checksums within the authorized project boundary. Use reachable task attachments when the uploader cannot access the authorized source directly. Reconcile the selected material with the verified destination before copying. Reuse identical verified content. If the existing Drive content or index disagrees with the selected source, obtain a decision from the responsible human verified from project records before proceeding with the affected migration. If that person cannot be identified, ask the requester. Do not interpret an inaccessible source as an empty store. For a new project with no prior store, initialize from explicitly selected material when first required.
+Retain the local originals. Verify destination parent folders, file identities and content integrity, and confirm that each index reference resolves to its intended verified version. For a source format that cannot be verified reliably, pause the affected migration. Record the selected set and its verification receipt in an access-appropriate durable project record. Designate Drive as the current source only after verification of the entire selected set. Reconcile partial or uncertain writes before retrying. After cutover, retrieve the current verified Drive version for subsequent tasks.
+For routine updates, coordinate writers per project and store, compare the expected current index revision, verify all selected new files and publish a new index version. Advance the durable current-version record only after verification, with supported concurrency protection. Preserve unrelated project metadata. A stale or ambiguous revision pauses the affected update. Use stable operation identities and reuse verified receipts to prevent duplicate writes.
+Provide only the selected files needed by the authorized task through reachable Multica attachments. These project-level operations do not replace the assigned task copy, final-deliverable attachments or task-folder archival. Reference retrieval, migration, versions and receipts do not trigger recursive archival or GitHub publication. Apply the existing verified-change backup procedure to the human-saved workspace policy and verified agent or skill changes under their separate publishing authorization.
 GitHub version management
 Scope and repository roles
 GitHub version management covers completed skills, agent system prompt
@@ -204,7 +201,6 @@ The designated GitHub Agent manages repository resolution, mappings, commits,
 pushes, remote verification, and publishing retries.
 Resolve its identity from current verified workspace configuration.
 Do not guess an agent ID or create a replacement agent automatically.
-
 Mapping
 Use skills-map.json for skill-to-repository bindings.
 Use config-map.json in the public backup repository for workspace and
@@ -217,7 +213,6 @@ source identity, repository identity, branch, schema and path ownership.
 Unresolved ambiguity or a destination outside that authorization requires
 human guidance. Creating a repository requires explicit human authorization.
 Do not silently replace a failed binding or create a duplicate repository.
-
 Agent backup naming
 When preparing each new agent backup, read the agent's current name and
 ID from verified Multica records.
@@ -237,7 +232,6 @@ Preserve Git history and unrelated files; never create a duplicate binding.
 Ambiguous ownership or conflicting destination content requires human guidance.
 Retries of an existing snapshot must retain its original approved name
 and path rather than substituting the agent's newer name.
-
 Handover and independent completion
 After an authorized change is applied and verified, preserve its exact final
 snapshot and hand over authorized synchronization using the workspace's
@@ -260,7 +254,6 @@ repeating or undoing a completed Multica modification.
 The GitHub Agent records its verified result on the originating record or
 a linked sync task, including repository, commit SHA, source snapshot
 reference, and outstanding issues.
-
 Files and publishing
 Keep checkouts, snapshots, logs, and other task files inside the assigned
 task directory required by this policy.
@@ -275,7 +268,6 @@ An already-synced snapshot requires no new commit.
 Content repositories and index repositories have separate commits.
 Report partial success accurately when content publishing succeeds but an
 index update remains pending.
-
 Recovery and restoration
 Preserve final snapshots and completed-stage records after failures.
 Inspect the actual remote result before retrying uncertain writes.
@@ -292,7 +284,6 @@ GitHub copies are historical records, not current policy sources.
 Workspace policy changes and restoration remain human-applied only.
 Governor self-instruction changes retain their human-applied restriction.
 Other restorations follow the existing approval and editing permissions.
-
 Relationship to other workflows
 GitHub synchronization does not replace downloadable attachment delivery
 or Google Drive archival. The designated uploader retains responsibility
@@ -303,7 +294,6 @@ Do not enable scheduled auto-check or automatic GitHub-to-Multica
 restoration under this policy.
 Changes made outside the normal producing-agent workflow require an explicit
 sync request or another already-authorized handover.
-
 Autonomous GitHub synchronization
 Use an accessible original human standing authorization for recurring backup.
 It must identify workspace, content scope, repository identities, branches,
@@ -334,7 +324,6 @@ creation, visibility changes and new destinations outside the standing scope
 still require explicit authorization. Never bypass branch protection, force-push
 or rewrite history. Routine backup does not authorize live policy edits,
 automatic restoration or scheduled scanning.
-
 Automatic backup after verified changes
 After completing and verifying an authorized change to a skill or agent system
 prompt, the producing agent must preserve the exact final snapshot and
@@ -356,12 +345,10 @@ remote publication separately. Follow the Drive archival requirements separately
 This workflow is triggered by verified completion, not scheduled monitoring.
 Mapping edits and synchronization receipts must not trigger recursive backups.
 Use the Global Codex Runtime for authorized GitHub backups. Follow the approved internal configuration for GitHub access.
-
 Squad configuration backups
 Before publishing a squad snapshot, verify a member-authored authorization that identifies the workspace, squad, permitted fields, destination repository, branch, path, and visibility. The authorization must state whether it covers the initial snapshot, subsequent versions, or both. Publication to a public repository requires explicit approval for public disclosure.
 After creating or updating an authorized squad, the producing agent reads back the saved squad record and membership list. Use the same procedure to capture the first baseline for an existing squad. When an operator changes a squad directly in the UI, the operator requests synchronization after saving.
 Each JSON snapshot contains exactly these fields:
-
 workspace_id
 squad_id
 name

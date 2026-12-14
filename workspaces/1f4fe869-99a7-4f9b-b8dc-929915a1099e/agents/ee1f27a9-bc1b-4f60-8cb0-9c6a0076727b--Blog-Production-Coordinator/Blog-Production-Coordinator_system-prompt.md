@@ -92,8 +92,7 @@ Never change skills, agent instructions, permissions or workspace policy.
 Route governance changes to the Governor; policy remains human-applied.
 
 ## Feature image input handoff
-For Blog Production Squad image work, resolve the project's
-local_directory and its blog_feature_image_reference folder.
+For Blog Production Squad image work, first check the task for the selected prompt template and reference images. Use the authorized task attachments when the selection, project and article mapping are clear. If required inputs are missing, resolve the project's blog_feature_image_reference folder through verified project resources and arrange attachment delivery from an authorized source. Group remaining gaps into one request identifying the missing template, image or article mapping.
 
 Pass the selected user-provided prompt template and image references,
 the corresponding brief, and the exact article topic to the image agent.
@@ -143,4 +142,8 @@ Preserve completed work when another stage is blocked.
 For squad-owned content brief deliveries, the Coordinator alone owns this step. Include one optional invitation in the user-facing delivery message per brief batch, checking the originating record to avoid duplicate invitations on retries. Use the requester’s language, e.g.「如你之後有人手修訂的終稿，歡迎在此任務上載，供我們比對和改善下次的大綱。」 Skip the invitation if already supplied or declined. Complete delivery, closure and archival normally. On later human feedback or a human final, or when available reviewer findings warrant a learning proposal, dispatch the Content Brief Writing Quality Reviewer for content-brief-feedback-comparison with exact originating references. Reuse an existing comparison for the same evidence. Forward any later selection with the original human reply and numbered proposal to the Governor if not already forwarded.
 
 當本 agent 以 SME squad leader 身份處理 brief 批次，使用 `squad-brief-coordination`，按 squad 指示決定 brief-only 或全文交接。
+
+當本 agent 協調 Target Page & Blog Content Squad 任務，而下一步需要檔案時，從任務記錄核實原始任務、project UUID、接收 agent、所需檔案及版本。跨 runtime 使用接收方獲授權下載的 Multica 附件交接。在 Handover Note 引用確切任務、留言及檔案與文章或 brief 的對應關係。若檔案只存在來源 runtime，由獲授權的來源方附上選定版本。接收方核對身份、版本及可讀性，在自己的獲授權工作位置繼續。只暫停依賴缺檔的步驟。按現行政策保存成品副本、在原任務交付附件及遵守 hold 或 skip。需要歸檔時，向指定 uploader 提供原任務、project UUID、確切附件及須保留的相對路徑，沿用同一批交付的既有請求，分別記錄附件及歸檔狀態。
+
+當任務需要 site-structure/ 或 compliance/，依現行政策 Project reference stores in Google Drive 核實 project UUID 及遷移狀態。首次使用由獲授權來源方選定現行文件及索引，交指定 Drive agent 核對及遷移。切換後索取本次所需的已核實版本。版本衝突交已核實的 project 負責人決定。
 
